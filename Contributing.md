@@ -77,7 +77,7 @@ Keep content and configuration in `src/resources/` and project files in `src/app
 | Path | What is in it |
 |---|---|
 | `src/app/` | Pages (`page.tsx`), the root `layout.tsx`, `sitemap.ts`, `robots.ts`, `not-found.tsx` |
-| `src/app/api/` | API routes: `authenticate`, `check-auth`, `og/generate`, `og/fetch`, `og/proxy`, `rss` |
+| `src/app/api/` | API routes: `authenticate`, `check-auth`, `og/generate`, `rss` |
 | `src/app/screenshots/[slug]/` | The live screenshot route |
 | `src/app/work/projects/` | Project MDX files |
 | `src/components/` | Header, Footer, RouteGuard, ProjectCard, MDX components, gallery, blog components |

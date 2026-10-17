@@ -145,6 +145,12 @@ Restart `npm run dev` afterwards.
 
 **Fix:** set `meta.baseURL` to your own deployed address, and make sure the server can reach `fonts.googleapis.com`.
 
+### Once UI's `OgCard` shows nothing
+
+**Cause:** given a `url`, `OgCard` asks `/api/og/fetch` for the preview and loads outside images through `/api/og/proxy`. This repository does not have those routes (they fetched any URL they were given), so the request fails, the browser console shows `Error fetching og data`, and the card renders nothing.
+
+**Fix:** pass the preview yourself with the `ogData` prop (`title`, `description`, `image`, `url`) and leave out `url`, so the card does not call those routes.
+
 ### The build is slow or a page times out
 
 **Cause:** every project screenshot is captured during the build. A slow site can take a while; the limit per page is 180 seconds (`staticPageGenerationTimeout`).

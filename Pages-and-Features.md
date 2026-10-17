@@ -170,12 +170,10 @@ Visitors then see "This page is password protected" with a password field. The p
 | `/api/authenticate` | POST | Body `{"password": "..."}`. Returns `200 {"success": true}` and sets the `authToken` cookie, `401 {"message": "Incorrect password"}`, or `500` if `PAGE_ACCESS_PASSWORD` is not set. |
 | `/api/check-auth` | GET | `200 {"authenticated": true}` if the cookie is present, otherwise `401 {"authenticated": false}`. |
 | `/api/og/generate` | GET | `?title=` → a 1280 × 720 PNG. Title defaults to `Portfolio`. |
-| `/api/og/fetch` | GET | `?url=` → JSON with the page's `title`, `description`, `image` and `url`. 5-second timeout. Runs on the Edge runtime. |
-| `/api/og/proxy` | GET | `?url=` → fetches the image at that URL and returns it with a one-day cache header. |
-| `/api/rss` | GET | RSS 2.0 feed (see above). |
+| `/api/rss` | GET | RSS 2.0 feed (see above). Every value is XML-escaped, and the post summary is escaped text rather than a CDATA block, so `&`, `<` or quotes in a title, summary or tag do not break the feed. |
 | `/screenshots/<slug>` | GET | The project's screenshot as JPEG (see above). |
 
-> **Note:** No page in this repository calls `/api/og/fetch` or `/api/og/proxy`. Both fetch whatever URL they are given. If you do not need them, you can delete `src/app/api/og/fetch/` and `src/app/api/og/proxy/`.
+> **Note:** There is no `/api/og/fetch` or `/api/og/proxy`. Those routes came with the Once UI template and fetched whatever URL they were given; nothing on the site used them, so they were removed. Once UI's `OgCard` link preview loads its data from those two routes, so it does not work here unless you give it the preview yourself (see [Troubleshooting](Troubleshooting#once-uis-ogcard-shows-nothing)).
 
 ---
 
