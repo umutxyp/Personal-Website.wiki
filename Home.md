@@ -102,7 +102,6 @@ Taken from `package.json`:
 | [Deployment](Deployment) | put the site online with Vercel or on your own server |
 | [Troubleshooting](Troubleshooting) | fix an error or find a quick answer in the FAQ |
 | [Contributing](Contributing) | send a fix, report a bug or report a security problem |
-| [Türkçe Rehber](Turkce-Rehber) | read a short guide in Turkish |
 
 ---
 

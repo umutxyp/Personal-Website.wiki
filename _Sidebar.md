@@ -16,7 +16,6 @@
 
 **Community**
 - [Contributing](Contributing)
-- [Türkçe Rehber](Turkce-Rehber)
 
 ---
 
